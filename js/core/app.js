@@ -12,8 +12,35 @@
   };
 
   document.querySelectorAll('[data-nav]').forEach(a => { const n = NAV.find(x => x[0] === a.dataset.nav); if (n) a.innerHTML = `${icon(n[2])}<span>${n[1]}</span>`; else a.remove(); });
+  document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+  const settingsLink = document.querySelector('.mobile-settings');
+  if (settingsLink) settingsLink.innerHTML = icon('gear');
 
   let cleanup = null, current = '', firstRoute = true;
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  function closeMobileMenu(restoreFocus) {
+    if (!mobileMenu || mobileMenu.hidden) return;
+    mobileMenu.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open menu');
+    if (restoreFocus) menuToggle.focus();
+  }
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const opening = mobileMenu.hidden;
+      mobileMenu.hidden = !opening;
+      menuToggle.setAttribute('aria-expanded', String(opening));
+      menuToggle.setAttribute('aria-label', opening ? 'Close menu' : 'Open menu');
+      if (opening) mobileMenu.querySelector('a').focus();
+    });
+    mobileMenu.addEventListener('click', e => {
+      if (e.target.closest('[data-menu-close]')) closeMobileMenu(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileMenu(true);
+    });
+  }
   /** Route changes cross-fade (and the nav pill glides) where the browser supports View Transitions */
   function route() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('rm');
@@ -24,6 +51,7 @@
     routeNow();
   }
   function routeNow() {
+    closeMobileMenu(false);
     const hash = location.hash.replace(/^#\/?/, '') || 'dashboard';
     const [name, ...rest] = hash.split('/');
     const params = rest.map(decodeURIComponent);
@@ -45,6 +73,14 @@
       const active = name === 'builder' ? 'workouts' : (VIEWS[name] ? name : 'dashboard');
       if (a.dataset.nav === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    const mobileActive = name === 'builder' ? 'workouts' : (['dashboard', 'workouts', 'coach'].includes(name) ? name : '');
+    document.querySelectorAll('[data-mobile-nav]').forEach(a => {
+      if (a.dataset.nav === mobileActive) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (settingsLink) {
+      if (name === 'settings') settingsLink.setAttribute('aria-current', 'page');
+      else settingsLink.removeAttribute('aria-current');
+    }
     const page = document.createElement('div'); page.className = 'page'; root.appendChild(page);
     try { cleanup = view.render(page, params) || null; }
     catch (err) {

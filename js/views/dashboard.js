@@ -122,6 +122,12 @@
           </div>
         </section>
 
+        <a class="progress-overview glass" href="#/progress">
+          <span class="progress-overview-icon">${icon('chart')}</span>
+          <span class="grow"><b>Your progress</b><small>${weekDone} of ${goal} workouts this week · ${st.streak}-day streak</small></span>
+          <span class="go" aria-hidden="true">${icon('right')}</span>
+        </a>
+
         <section class="features" aria-label="What GhostFit does">
           ${[['joints', 'Sees your joints', 'Live skeleton, 33 points'],
              ['reps', 'Only good reps count', 'Bad form? Not counted'],

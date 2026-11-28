@@ -267,6 +267,10 @@
 }
 
 /* Phone-first GhostFit palette and three-destination navigation. */
+.mobile-menu-toggle,
+.mobile-settings,
+.mobile-bottom-nav { display: none; }
+
 @media (max-width: 860px) {
   :root,
   html[data-theme="light"],

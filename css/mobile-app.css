@@ -320,6 +320,10 @@
     -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
     backdrop-filter: blur(22px) saturate(150%) !important;
   }
+  html[data-theme="light"] .nav,
+  html[data-theme="dark"] .nav {
+    background: rgba(9, 10, 13, .88) !important;
+  }
   .nav .mobile-menu-toggle {
     display: inline-flex !important;
     order: 0;
@@ -346,7 +350,7 @@
     font-size: 1.12rem !important;
     color: var(--text);
   }
-  .nav .brand-mark { filter: drop-shadow(0 3px 8px rgba(255, 106, 36, .28)); }
+  .nav .brand .brand-mark { filter: hue-rotate(210deg) saturate(1.2) drop-shadow(0 3px 8px rgba(255, 106, 36, .28)); }
   .nav a[data-nav] { display: none !important; }
   .nav .theme-toggle,
   .nav .nav-foot { display: none !important; }

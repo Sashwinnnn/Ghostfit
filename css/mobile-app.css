@@ -539,7 +539,15 @@
   .progress-overview .go { color: var(--accent); }
 
   /* The session remains a separate full-screen layer with camera/status colours intact. */
-  .session { background: #090a0d !important; }
+  .session {
+    --accent: #ff6a24;
+    --accent-ink: #fff;
+    --accent-dim: rgba(255, 106, 36, .14);
+    --btn-grad: #ff6a24;
+    --btn-ink: #fff;
+    --signal: #ff6a24;
+    background: #090a0d !important;
+  }
   .ses-top { background: #111216 !important; border-color: var(--line) !important; }
   .ses-top .title { color: var(--text); }
   .ses-main { grid-template-rows: minmax(240px, 42vh) minmax(0, 1fr) !important; overflow: auto !important; }
